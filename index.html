@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOWBEZOW | Haute Parfumerie & VIP Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #070709;
+      --charcoal: #0E0F13;
+      --slate-card: #13151B;
+      --muted-champagne: #C5A880;
+      --burnished-bronze: #8E734B;
+      --ivory: #EAE6DF;
+      --pewter: #8C8D94;
+    }
+    body {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding-bottom: 92px;
+      letter-spacing: 0.01em;
+    }
+    .serif-brand {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    /* Understated Quiet-Luxury Metallic Gradients (Muted Champagne & Burnished Bronze, no loud yellow) */
+    .champagne-foil {
+      background: linear-gradient(135deg, #D8C3A5 0%, #B89B72 52%, #7D6442 100%);
+    }
+    .champagne-text {
+      background: linear-gradient(135deg, #E6D7C3 0%, #C5A880 55%, #967B56 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .enterprise-panel {
+      background: linear-gradient(180deg, #13151B 0%, #0C0D11 100%);
+      border: 1px solid rgba(197, 168, 128, 0.18);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    }
+    .enterprise-input {
+      background-color: #090A0D;
+      border: 1px solid rgba(197, 168, 128, 0.25);
+      color: var(--ivory);
+      transition: all 0.2s ease;
+    }
+    .enterprise-input:focus {
+      outline: none;
+      border-color: #C5A880;
+      box-shadow: 0 0 0 2px rgba(197, 168, 128, 0.14);
+    }
+    .hidden-section { display: none !important; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #3D352B; border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       AUTHENTICATION PORTAL (STRICTLY ENGLISH)
+       ========================================================= -->
+  <div id="authScreen" class="min-h-screen flex flex-col justify-center items-center px-5 py-10">
+    <div class="w-full max-w-md enterprise-panel rounded-3xl p-8">
+      <!-- Perfume Emblem (Tap 9 times to unlock Owner Admin Console) -->
+      <div id="brandLogoTrigger" class="flex flex-col items-center text-center mb-7 cursor-pointer select-none">
+        <div class="w-20 h-20 rounded-full champagne-foil p-[1.5px] mb-3.5 shadow-2xl">
+          <div class="w-full h-full rounded-full bg-[#070709] flex items-center justify-center">
+            <svg class="w-9 h-9 text-[#C5A880]" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-4 0v3m2-3v3M7 9h10l1 11a2 2 0 01-2 2H8a2 2 0 01-2-2L7 9z" />
+              <circle cx="12" cy="14.5" r="2" />
+            </svg>
+          </div>
+        </div>
+        <h1 id="authBrandName" class="serif-brand text-3xl font-bold champagne-text tracking-[0.18em] uppercase">ZOWBEZOW</h1>
+        <p id="authTagline" class="text-[11px] text-[#8C8D94] uppercase tracking-[0.2em] mt-1">Haute Parfumerie & Private VIP Vault</p>
+      </div>
+
+      <!-- Auth Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 bg-[#08090C] p-1 rounded-xl border border-[#C5A880]/15 mb-6">
+        <button id="tabLogin" onclick="switchAuthTab('login')" class="py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider champagne-foil text-[#070709]">Member Sign In</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#8C8D94]">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1.5">Username or Phone Number</label>
+          <input id="loginIdentifier" type="text" required placeholder="e.g. jessica or 0911..." class="w-full px-4 py-3 rounded-xl enterprise-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1.5">Security PIN (6 Digits Only)</label>
+          <input id="loginPassword" type="password" inputmode="numeric" required placeholder="••••••" class="w-full px-4 py-3 rounded-xl enterprise-input text-sm" />
+        </div>
+        <p id="loginError" class="text-xs text-rose-400 hidden"></p>
+        <button type="submit" class="w-full py-3.5 rounded-xl champagne-foil text-[#070709] font-bold text-xs uppercase tracking-[0.15em] shadow-lg">Access Private Vault</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4 hidden-section">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1.5">Username (Min 6 lowercase letters only, no capitals)</label>
+          <input id="regUsername" type="text" required placeholder="e.g. jessica" class="w-full px-4 py-3 rounded-xl enterprise-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1.5">Telebirr / Mobile Number</label>
+          <input id="regPhone" type="tel" required placeholder="09..." class="w-full px-4 py-3 rounded-xl enterprise-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1.5">Security PIN (Min 6 digits only)</label>
+          <input id="regPassword" type="password" inputmode="numeric" required placeholder="e.g. 123456" class="w-full px-4 py-3 rounded-xl enterprise-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1.5">Invitation Code (Optional)</label>
+          <input id="regReferCode" type="text" placeholder="Enter VIP referral code" class="w-full px-4 py-3 rounded-xl enterprise-input text-sm" />
+        </div>
+        <p id="regError" class="text-xs text-rose-400 hidden"></p>
+        <button type="submit" class="w-full py-3.5 rounded-xl champagne-foil text-[#070709] font-bold text-xs uppercase tracking-[0.12em] shadow-lg">Register (+<span id="regBonusLabel">50</span> ETB Welcome Credit)</button>
+      </form>
+
+      <!-- Secret Admin Login Box (Revealed ONLY after 9 taps on logo) -->
+      <div id="adminLoginBox" class="mt-6 pt-5 border-t border-[#C5A880]/20 hidden-section">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-[#C5A880] mb-2">Executive Command Console</p>
+        <div class="flex gap-2">
+          <input id="adminPassInput" type="password" placeholder="Enter Master Passcode" class="flex-1 px-3.5 py-2.5 rounded-xl enterprise-input text-xs" />
+          <button onclick="handleAdminLogin()" class="px-4 py-2.5 rounded-xl champagne-foil text-[#070709] font-bold text-xs uppercase">Unlock</button>
+        </div>
+        <p id="adminLoginError" class="text-xs text-rose-400 mt-1.5 hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN ENTERPRISE CUSTOMER APPLICATION
+       ========================================================= -->
+  <div id="mainApp" class="hidden-section max-w-xl mx-auto">
+    <!-- Top Banking-Grade Header -->
+    <header class="sticky top-0 z-30 bg-[#070709]/95 backdrop-blur-md border-b border-[#C5A880]/15 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Also supports 9 taps on header logo to jump to Admin -->
+        <div id="headerLogoTrigger" class="w-9 h-9 rounded-full champagne-foil p-[1px] cursor-pointer select-none">
+          <div id="headerLogoInitial" class="w-full h-full rounded-full bg-[#070709] flex items-center justify-center text-[#C5A880] serif-brand font-bold text-base">Z</div>
+        </div>
+        <div>
+          <h2 id="headerBrandName" class="serif-brand text-base font-bold champagne-text tracking-widest uppercase">ZOWBEZOW</h2>
+          <p class="text-[11px] text-[#8C8D94]">Account: <span id="headerUsername" class="text-[#EAE6DF] font-semibold"></span></p>
+        </div>
+      </div>
+
+      <button onclick="openDepositModal()" class="px-4 py-2 rounded-full champagne-foil text-[#070709] font-bold text-[11px] uppercase tracking-wider shadow-md">
+        + Telebirr Deposit
+      </button>
+    </header>
+
+    <!-- Live Admin Announcement Ticker -->
+    <div id="announcementBar" class="bg-[#111319] border-b border-[#C5A880]/15 px-4 py-2 flex items-center gap-2 text-[11px] text-[#C5A880]">
+      <span class="px-1.5 py-0.5 rounded bg-[#C5A880]/15 text-[9px] font-bold uppercase tracking-wider shrink-0">Notice</span>
+      <p id="liveAnnouncementText" class="truncate">Welcome to ZOWBEZOW Private Perfume Vault. Daily rewards are settled every 24 hours.</p>
+    </div>
+
+    <!-- 1. HOME / PORTFOLIO OVERVIEW -->
+    <section id="secHome" class="p-4 space-y-5">
+      <!-- Executive Asset Card -->
+      <div class="enterprise-panel rounded-3xl p-5 relative overflow-hidden">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-[#C5A880]" id="homeHeroSubtitle">Private Fragrance Portfolio</span>
+            <h3 id="homeHeroTitle" class="serif-brand text-2xl font-bold text-[#EAE6DF] mt-1">ZOWBEZOW Reserve</h3>
+            <p id="homeHeroDesc" class="text-xs text-[#8C8D94] mt-1 leading-relaxed">Acquire curated luxury perfume tiers and collect automated daily commercial yields.</p>
+          </div>
+        </div>
+
+        <!-- Banking Metrics Grid -->
+        <div class="mt-5 pt-4 border-t border-[#C5A880]/15 grid grid-cols-3 gap-2.5">
+          <div class="bg-[#08090C] p-3 rounded-2xl border border-[#C5A880]/10">
+            <p class="text-[10px] uppercase tracking-wider text-[#8C8D94]">Wallet Balance</p>
+            <p class="text-base font-bold champagne-text mt-1"><span id="homeBalance">50</span> <span class="text-[10px]">ETB</span></p>
+          </div>
+          <div class="bg-[#08090C] p-3 rounded-2xl border border-[#C5A880]/10">
+            <p class="text-[10px] uppercase tracking-wider text-[#8C8D94]">Daily Yield</p>
+            <p class="text-base font-bold text-emerald-400 mt-1">+<span id="homeDailyReward">0</span> <span class="text-[10px]">ETB</span></p>
+          </div>
+          <div class="bg-[#08090C] p-3 rounded-2xl border border-[#C5A880]/10">
+            <p class="text-[10px] uppercase tracking-wider text-[#8C8D94]">Total Earned</p>
+            <p class="text-base font-bold text-[#EAE6DF] mt-1"><span id="homeTotalEarned">0</span> <span class="text-[10px]">ETB</span></p>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <button onclick="openDepositModal()" class="py-3 rounded-xl champagne-foil text-[#070709] font-bold text-xs uppercase tracking-wider">Deposit via Telebirr</button>
+          <button onclick="switchTab('withdraw')" class="py-3 rounded-xl border border-[#C5A880]/40 text-[#C5A880] hover:bg-[#C5A880]/10 font-bold text-xs uppercase tracking-wider">Withdraw to Telebirr</button>
+        </div>
+      </div>
+
+      <!-- Daily Yield Settlement Card -->
+      <div class="enterprise-panel rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#EAE6DF]">24-Hour Yield Settlement</h4>
+          <p class="text-[11px] text-[#8C8D94] mt-0.5">Collect daily profit from your active VIP perfume holdings</p>
+        </div>
+        <button onclick="claimDailyReward()" class="px-4 py-2.5 rounded-xl bg-emerald-700/90 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider shadow">Settle Profit</button>
+      </div>
+
+      <!-- Product Updates & New Releases Feed (Controlled by Admin) -->
+      <div class="enterprise-panel rounded-2xl p-4 space-y-3">
+        <div class="flex justify-between items-center border-b border-[#C5A880]/10 pb-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-[#C5A880]">Product Updates & Releases</h4>
+          <span class="text-[10px] text-[#8C8D94]">Official Feed</span>
+        </div>
+        <div id="customerUpdatesFeed" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Official Telegram Community Card -->
+      <div class="enterprise-panel rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#C5A880]/10 border border-[#C5A880]/30 flex items-center justify-center text-[#C5A880]">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.11.17.26.18.37.02.08.02.24 0 .34z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-[#EAE6DF]">Official Telegram Channel</h4>
+            <p class="text-[11px] text-[#8C8D94]">Verified payouts & new VIP tier announcements</p>
+          </div>
+        </div>
+        <a id="homeChannelLink" href="https://t.me/perfume_supp" target="_blank" class="px-3.5 py-2 rounded-xl champagne-foil text-[#070709] font-bold text-[11px] uppercase tracking-wider whitespace-nowrap">Join Channel</a>
+      </div>
+
+      <!-- Featured VIP Perfumes -->
+      <div>
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest champagne-text">Signature VIP Tiers</h3>
+          <button onclick="switchTab('market')" class="text-[11px] text-[#C5A880] underline">Full Catalog →</button>
+        </div>
+        <div id="homeFeaturedList" class="grid grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- 2. VIP PERFUME MARKETPLACE -->
+    <section id="secMarket" class="p-4 space-y-4 hidden-section">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="serif-brand text-xl font-bold champagne-text">VIP Fragrance Catalog</h3>
+          <p class="text-xs text-[#8C8D94]">Select a tier to activate daily commercial rewards</p>
+        </div>
+        <span class="text-xs bg-[#13151B] border border-[#C5A880]/25 px-3 py-1.5 rounded-xl text-[#EAE6DF]">Balance: <b id="marketBalance" class="text-[#C5A880]">50</b> ETB</span>
+      </div>
+      <div id="marketProductsList" class="space-y-4"></div>
+    </section>
+
+    <!-- 3. AFFILIATE & REFERRAL NETWORK -->
+    <section id="secRefer" class="p-4 space-y-4 hidden-section">
+      <div class="enterprise-panel rounded-3xl p-6 text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full champagne-foil flex items-center justify-center text-[#070709] font-extrabold text-xl">✦</div>
+        <h3 class="serif-brand text-2xl font-bold champagne-text">Private Client Referral Program</h3>
+        <p id="referDescriptionText" class="text-xs text-[#8C8D94] leading-relaxed">Share your exclusive invitation code. Earn partner commissions whenever your invited members activate a VIP fragrance tier.</p>
+        <div class="bg-[#08090C] p-4 rounded-2xl border border-[#C5A880]/25">
+          <p class="text-[10px] uppercase tracking-widest text-[#8C8D94]">Your Invitation Code</p>
+          <p id="userReferCode" class="text-lg font-bold text-[#C5A880] tracking-[0.2em] mt-1">---</p>
+        </div>
+        <button onclick="copyReferral()" class="w-full py-3.5 rounded-xl champagne-foil text-[#070709] font-bold text-xs uppercase tracking-widest">Copy Invitation Code</button>
+      </div>
+    </section>
+
+    <!-- 4. TELEBIRR WITHDRAWAL & LEDGER -->
+    <section id="secWithdraw" class="p-4 space-y-4 hidden-section">
+      <div class="enterprise-panel rounded-3xl p-5 space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="serif-brand text-xl font-bold champagne-text">Telebirr Withdrawal</h3>
+          <span class="px-2.5 py-1 rounded-lg bg-[#C5A880]/10 border border-[#C5A880]/30 text-[10px] font-bold text-[#C5A880] uppercase">Telebirr Only</span>
+        </div>
+        <div class="bg-[#08090C] p-3.5 rounded-2xl border border-[#C5A880]/20 space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-[#8C8D94]">Total Wallet Balance:</span>
+            <span class="text-base font-bold text-emerald-400"><span id="withdrawBalance">50</span> ETB</span>
+          </div>
+          <p id="withdrawPolicyNote" class="text-[11px] text-[#C5A880]/90">Policy: Minimum withdrawal is <b>200 ETB</b>. A minimum reserve of <b>100 ETB</b> must remain in your wallet (full balance withdrawal is restricted).</p>
+        </div>
+        <form onsubmit="handleWithdraw(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1">Payout Method</label>
+            <input type="text" value="Telebirr Mobile Money" readonly class="w-full px-3.5 py-3 rounded-xl enterprise-input text-xs font-bold text-[#C5A880] bg-[#0B0C10]" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1">Telebirr Phone Number</label>
+            <input id="wdAccount" type="tel" required placeholder="09..." class="w-full px-3.5 py-3 rounded-xl enterprise-input text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1">Registered Telebirr Full Name</label>
+            <input id="wdFullName" type="text" required placeholder="Enter full account holder name" class="w-full px-3.5 py-3 rounded-xl enterprise-input text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1">Withdrawal Amount (Min 200 ETB)</label>
+            <input id="wdAmount" type="number" min="200" required placeholder="e.g. 200" class="w-full px-3.5 py-3 rounded-xl enterprise-input text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl champagne-foil text-[#070709] font-bold text-xs uppercase tracking-widest shadow-lg">Submit Telebirr Payout Request</button>
+        </form>
+      </div>
+
+      <div class="enterprise-panel rounded-2xl p-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-[#C5A880] mb-2.5">Payout Statement History</h4>
+        <div id="userWithdrawHistory" class="space-y-2 text-xs text-[#8C8D94]"></div>
+      </div>
+    </section>
+
+    <!-- 5. ACCOUNT STATEMENT & PROFILE -->
+    <section id="secProfile" class="p-4 space-y-4 hidden-section">
+      <div class="enterprise-panel rounded-3xl p-5 space-y-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-full champagne-foil flex items-center justify-center text-[#070709] serif-brand font-extrabold text-2xl" id="profAvatar">U</div>
+          <div>
+            <h3 class="text-base font-bold text-[#EAE6DF]" id="profUsername">username</h3>
+            <p class="text-xs text-[#8C8D94]" id="profPhone">09...</p>
+            <span class="inline-block mt-1 text-[10px] px-2.5 py-0.5 rounded-full bg-[#C5A880]/15 text-[#C5A880] border border-[#C5A880]/30 uppercase tracking-wider">Verified VIP Client</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="bg-[#08090C] p-3.5 rounded-2xl border border-[#C5A880]/15">
+            <p class="text-[10px] uppercase tracking-wider text-[#8C8D94]">Available Balance</p>
+            <p class="text-base font-bold champagne-text mt-0.5"><span id="profBalance">50</span> ETB</p>
+          </div>
+          <div class="bg-[#08090C] p-3.5 rounded-2xl border border-[#C5A880]/15">
+            <p class="text-[10px] uppercase tracking-wider text-[#8C8D94]">Active VIP Tiers</p>
+            <p class="text-base font-bold text-[#EAE6DF] mt-0.5"><span id="profActiveCount">0</span></p>
+          </div>
+        </div>
+
+        <!-- Account Transaction Ledger -->
+        <div class="bg-[#08090C] p-3.5 rounded-2xl border border-[#C5A880]/15 space-y-2">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-[#C5A880]">Recent Account Statement</h4>
+          <div id="userLedgerList" class="space-y-1.5 max-h-40 overflow-y-auto text-[11px]"></div>
+        </div>
+
+        <a id="profChannelLink" href="https://t.me/perfume_supp" target="_blank" class="block w-full py-3 px-4 rounded-xl bg-[#13151B] border border-[#C5A880]/30 text-center text-xs font-bold text-[#C5A880]">
+          Official Telegram Channel
+        </a>
+
+        <a id="profSupportLink" href="https://t.me/Perfume_suppor" target="_blank" class="block w-full py-3 px-4 rounded-xl bg-emerald-950/50 border border-emerald-500/30 text-center text-xs font-bold text-emerald-300">
+          Concierge & Customer Support
+        </a>
+
+        <button onclick="logoutUser()" class="w-full py-3 rounded-xl bg-rose-950/40 border border-rose-500/30 text-rose-300 font-bold text-xs uppercase tracking-wider">Sign Out</button>
+      </div>
+    </section>
+
+    <!-- Floating Concierge Support Button -->
+    <a id="floatingSupportLink" href="https://t.me/Perfume_suppor" target="_blank" class="fixed bottom-20 right-4 z-40 px-4 py-2.5 rounded-full champagne-foil text-[#070709] font-bold text-[11px] uppercase tracking-wider shadow-2xl flex items-center gap-1.5">
+      <span>Concierge Help</span>
+    </a>
+
+    <!-- Bottom Banking Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#090A0D]/95 backdrop-blur-md border-t border-[#C5A880]/20 max-w-xl mx-auto">
+      <div class="grid grid-cols-5 py-2.5 text-[10px] uppercase tracking-wider">
+        <button onclick="switchTab('home')" id="navHome" class="flex flex-col items-center gap-1 text-[#C5A880] font-bold">
+          <span>🏛️</span><span>Vault</span>
+        </button>
+        <button onclick="switchTab('market')" id="navMarket" class="flex flex-col items-center gap-1 text-[#8C8D94]">
+          <span>🧴</span><span>Catalog</span>
+        </button>
+        <button onclick="switchTab('refer')" id="navRefer" class="flex flex-col items-center gap-1 text-[#8C8D94]">
+          <span>✦</span><span>Invite</span>
+        </button>
+        <button onclick="switchTab('withdraw')" id="navWithdraw" class="flex flex-col items-center gap-1 text-[#8C8D94]">
+          <span>💸</span><span>Payout</span>
+        </button>
+        <button onclick="switchTab('profile')" id="navProfile" class="flex flex-col items-center gap-1 text-[#8C8D94]">
+          <span>👤</span><span>Account</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       FIRST-TIME REGISTRATION ONLY: CHANNEL JOIN & SKIP MODAL
+       (Appears ONLY ONCE on account creation, never on repeat logins)
+       ========================================================= -->
+  <div id="channelJoinModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-5 hidden-section">
+    <div class="w-full max-w-sm enterprise-panel rounded-3xl p-6 text-center space-y-4 border-[#C5A880]/40">
+      <div class="w-16 h-16 mx-auto rounded-full champagne-foil flex items-center justify-center text-[#070709] shadow-lg">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.11.17.26.18.37.02.08.02.24 0 .34z"/></svg>
+      </div>
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold mb-2">✦ <span id="modalBonusVal">50</span> ETB Welcome Credit Added!</span>
+        <h3 class="serif-brand text-2xl font-bold champagne-text">Join Our Official Channel</h3>
+        <p class="text-xs text-[#8C8D94] mt-1.5 leading-relaxed">Welcome to <b id="popupBrandName" class="text-[#EAE6DF]">ZOWBEZOW</b>. Join our official Telegram channel for verified payouts and product launches.</p>
+      </div>
+      <div class="space-y-2.5 pt-2">
+        <a id="modalChannelBtn" href="https://t.me/perfume_supp" target="_blank" onclick="closeChannelModal()" class="block w-full py-3 rounded-xl champagne-foil text-[#070709] font-bold text-xs uppercase tracking-widest shadow-lg">
+          Join Channel
+        </a>
+        <button onclick="closeChannelModal()" class="w-full py-2.5 rounded-xl border border-[#C5A880]/25 text-[#8C8D94] hover:text-white text-xs font-semibold">
+          Skip
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TELEBIRR DEPOSIT MODAL (TELEBIRR ONLY)
+       ========================================================= -->
+  <div id="depositModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 hidden-section">
+    <div class="w-full max-w-md enterprise-panel rounded-3xl p-5 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex justify-between items-center border-b border-[#C5A880]/15 pb-3">
+        <h3 class="serif-brand text-xl font-bold champagne-text">Telebirr Deposit</h3>
+        <button onclick="closeDepositModal()" class="text-[#8C8D94] text-lg font-bold">✕</button>
+      </div>
+
+      <div class="bg-[#08090C] p-3.5 rounded-2xl border border-[#C5A880]/25 space-y-1">
+        <p class="text-[10px] uppercase tracking-wider text-[#C5A880] font-bold">Official Telebirr Merchant / Account:</p>
+        <p id="displayPaymentAccount" class="text-sm font-bold text-[#EAE6DF]">Telebirr: 0911000000 (ZOWBEZOW)</p>
+        <p class="text-[11px] text-[#8C8D94]">Send your deposit via Telebirr first, then paste the Telebirr SMS receipt or upload a screenshot below.</p>
+      </div>
+
+      <div>
+        <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-2">Select Deposit Tier (ETB):</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="selectDepositAmount(300)" class="dep-amt-btn py-2.5 rounded-xl border border-[#C5A880]/30 text-xs font-bold text-[#EAE6DF]" data-amt="300">300 ETB</button>
+          <button type="button" onclick="selectDepositAmount(700)" class="dep-amt-btn py-2.5 rounded-xl border border-[#C5A880]/30 text-xs font-bold text-[#EAE6DF]" data-amt="700">700 ETB</button>
+          <button type="button" onclick="selectDepositAmount(1000)" class="dep-amt-btn py-2.5 rounded-xl border border-[#C5A880]/30 text-xs font-bold text-[#EAE6DF]" data-amt="1000">1,000 ETB</button>
+          <button type="button" onclick="selectDepositAmount(2000)" class="dep-amt-btn py-2.5 rounded-xl border border-[#C5A880]/30 text-xs font-bold text-[#EAE6DF]" data-amt="2000">2,000 ETB</button>
+        </div>
+        <input id="customDepositAmount" type="number" placeholder="Or enter custom Telebirr amount" class="w-full mt-2.5 px-3.5 py-2.5 rounded-xl enterprise-input text-sm" />
+      </div>
+
+      <div>
+        <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1">Paste Telebirr Confirmation SMS:</label>
+        <textarea id="depositSmsText" rows="2" placeholder="Paste your Telebirr transaction SMS message here..." class="w-full px-3.5 py-2 rounded-xl enterprise-input text-xs"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-[11px] uppercase tracking-wider text-[#C5A880] mb-1">Or Upload Telebirr Receipt Screenshot:</label>
+        <input id="depositScreenshotInput" type="file" accept="image/*" class="w-full text-xs text-[#8C8D94] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#C5A880] file:text-[#070709]" />
+      </div>
+
+      <button onclick="submitDeposit()" class="w-full py-3.5 rounded-xl champagne-foil text-[#070709] font-bold text-xs uppercase tracking-widest shadow-lg">Submit Telebirr Proof</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ENTERPRISE EXECUTIVE ADMIN CONSOLE (9-TAP SECRET ACCESS)
+       Full Control Over All Customer-Facing Content, Products,
+       Updates, Financials, Telebirr Settings, and Users
+       ========================================================= -->
+  <div id="adminDashboard" class="hidden-section max-w-3xl mx-auto p-4 space-y-5">
+    <header class="enterprise-panel rounded-3xl p-5 flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">Master Control System</span>
+        <h2 class="serif-brand text-2xl font-bold champagne-text">ZOWBEZOW Executive Console</h2>
+        <p class="text-xs text-[#8C8D94]">Complete control over customer interface, products, updates, Telebirr deposits & payouts</p>
+      </div>
+      <button onclick="exitAdmin()" class="px-4 py-2 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs font-bold uppercase">Exit Console</button>
+    </header>
+
+    <!-- Admin Analytics Strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+      <div class="enterprise-panel p-3.5 rounded-2xl">
+        <span class="text-[10px] uppercase text-[#8C8D94]">Total Clients</span>
+        <p id="admStatUsers" class="text-lg font-bold text-[#EAE6DF] mt-0.5">0</p>
+      </div>
+      <div class="enterprise-panel p-3.5 rounded-2xl">
+        <span class="text-[10px] uppercase text-[#8C8D94]">Pending Deposits</span>
+        <p id="admStatPendingDep" class="text-lg font-bold text-amber-400 mt-0.5">0</p>
+      </div>
+      <div class="enterprise-panel p-3.5 rounded-2xl">
+        <span class="text-[10px] uppercase text-[#8C8D94]">Pending Payouts</span>
+        <p id="admStatPendingWd" class="text-lg font-bold text-rose-400 mt-0.5">0</p>
+      </div>
+      <div class="enterprise-panel p-3.5 rounded-2xl">
+        <span class="text-[10px] uppercase text-[#8C8D94]">Approved Volume</span>
+        <p id="admStatVolume" class="text-lg font-bold text-emerald-400 mt-0.5">0 ETB</p>
+      </div>
+    </div>
+
+    <!-- Admin Navigation Tabs -->
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[11px] uppercase tracking-wider">
+      <button onclick="switchAdminTab('users')" id="admTabUsers" class="py-2.5 rounded-xl champagne-foil text-[#070709] font-bold">Clients</button>
+      <button onclick="switchAdminTab('deposits')" id="admTabDeposits" class="py-2.5 rounded-xl enterprise-panel text-[#8C8D94] font-bold">Deposits</button>
+      <button onclick="switchAdminTab('withdraws')" id="admTabWithdraws" class="py-2.5 rounded-xl enterprise-panel text-[#8C8D94] font-bold">Payouts</button>
+      <button onclick="switchAdminTab('products')" id="admTabProducts" class="py-2.5 rounded-xl enterprise-panel text-[#8C8D94] font-bold">Perfumes & Updates</button>
+      <button onclick="switchAdminTab('cms')" id="admTabCms" class="py-2.5 rounded-xl enterprise-panel text-[#8C8D94] font-bold col-span-2 sm:col-span-1">Full Site Editor</button>
+    </div>
+
+    <!-- 1. CLIENTS DATABASE -->
+    <div id="admSecUsers" class="enterprise-panel rounded-2xl p-4 space-y-3">
+      <h3 class="text-xs font-bold uppercase tracking-widest text-[#C5A880]">Registered Client Accounts (<span id="totalUsersCount">0</span>)</h3>
+      <div id="adminUsersList" class="space-y-3"></div>
+    </div>
+
+    <!-- 2. TELEBIRR DEPOSITS APPROVAL -->
+    <div id="admSecDeposits" class="enterprise-panel rounded-2xl p-4 space-y-3 hidden-section">
+      <h3 class="text-xs font-bold uppercase tracking-widest text-[#C5A880]">Incoming Telebirr Deposit Proofs</h3>
+      <div id="adminDepositsList" class="space-y-3"></div>
+    </div>
+
+    <!-- 3. TELEBIRR WITHDRAWALS APPROVAL -->
+    <div id="admSecWithdraws" class="enterprise-panel rounded-2xl p-4 space-y-3 hidden-section">
+      <h3 class="text-xs font-bold uppercase tracking-widest text-[#C5A880]">Telebirr Payout Requests</h3>
+      <div id="adminWithdrawsList" class="space-y-3"></div>
+    </div>
+
+    <!-- 4. PERFUME CATALOG & PRODUCT UPDATES MANAGER -->
+    <div id="admSecProducts" class="space-y-4 hidden-section">
+      <!-- Post New Product Update to Customer Home Feed -->
+      <div class="enterprise-panel rounded-2xl p-4 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-widest text-[#C5A880]">Post Product Update / New Launch Notice</h3>
+        <form onsubmit="addProductUpdate(event)" class="space-y-2.5 text-xs">
+          <input id="updTitle" type="text" required placeholder="Update Headline (e.g. ZOWBEZOW Oud Royale Restocked)" class="w-full px-3 py-2.5 rounded-xl enterprise-input" />
+          <textarea id="updBody" rows="2" required placeholder="Write product update details visible to all customers..." class="w-full px-3 py-2 rounded-xl enterprise-input"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl champagne-foil text-[#070709] font-bold uppercase">Publish Update to Customer Home</button>
+        </form>
+        <div id="adminUpdatesList" class="space-y-2 pt-2 border-t border-[#C5A880]/15"></div>
+      </div>
+
+      <!-- Add New Perfume Tier -->
+      <div class="enterprise-panel rounded-2xl p-4 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-widest text-[#C5A880]">+ Add New VIP Perfume Tier</h3>
+        <form onsubmit="addNewProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <input id="newProdTier" type="text" required placeholder="Tier Label (e.g. VIP 5)" class="px-3 py-2 rounded-xl enterprise-input" />
+          <input id="newProdName" type="text" required placeholder="Perfume Name" class="px-3 py-2 rounded-xl enterprise-input" />
+          <input id="newProdPrice" type="number" required placeholder="Price (ETB)" class="px-3 py-2 rounded-xl enterprise-input" />
+          <input id="newProdReward" type="number" required placeholder="Daily Profit (ETB)" class="px-3 py-2 rounded-xl enterprise-input" />
+          <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-emerald-700 text-white font-bold uppercase">Add Perfume to Catalog</button>
+        </form>
+      </div>
+
+      <!-- Edit Existing VIP Perfumes -->
+      <div class="enterprise-panel rounded-2xl p-4 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-widest text-[#C5A880]">Edit Existing VIP Perfumes (Image, Name, Price, Profit)</h3>
+        <div id="adminProductsEditor" class="space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- 5. FULL CUSTOMER INTERFACE & TELEBIRR SETTINGS EDITOR (CMS) -->
+    <div id="admSecCms" class="enterprise-panel rounded-2xl p-5 space-y-4 hidden-section">
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-widest text-[#C5A880]">Complete Customer Interface & Telebirr Configuration</h3>
+        <p class="text-[11px] text-[#8C8D94] mt-0.5">Every single text, banner, rule, Telegram link, and Telebirr account shown to customers can be edited below.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div>
+          <label class="block text-[#C5A880] mb-1">Brand Name</label>
+          <input id="cmsBrandName" type="text" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div>
+          <label class="block text-[#C5A880] mb-1">Brand Tagline</label>
+          <input id="cmsTagline" type="text" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[#C5A880] mb-1">Official Telebirr Receiving Account</label>
+          <input id="cmsPaymentAcc" type="text" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[#C5A880] mb-1">Top Marquee / Notice Banner Text</label>
+          <input id="cmsAnnouncement" type="text" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div>
+          <label class="block text-[#C5A880] mb-1">Home Hero Subtitle</label>
+          <input id="cmsHeroSub" type="text" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div>
+          <label class="block text-[#C5A880] mb-1">Home Hero Title</label>
+          <input id="cmsHeroTitle" type="text" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[#C5A880] mb-1">Home Hero Description</label>
+          <textarea id="cmsHeroDesc" rows="2" class="w-full px-3 py-2 rounded-xl enterprise-input"></textarea>
+        </div>
+        <div>
+          <label class="block text-[#C5A880] mb-1">Welcome Bonus (ETB)</label>
+          <input id="cmsWelcomeBonus" type="number" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div>
+          <label class="block text-[#C5A880] mb-1">Minimum Wallet Reserve (ETB)</label>
+          <input id="cmsMinReserve" type="number" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div>
+          <label class="block text-[#C5A880] mb-1">Telegram Channel URL</label>
+          <input id="cmsChannelUrl" type="text" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div>
+          <label class="block text-[#C5A880] mb-1">Concierge Support URL</label>
+          <input id="cmsSupportUrl" type="text" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[#C5A880] mb-1">Master Admin Passcode</label>
+          <input id="cmsAdminPass" type="text" class="w-full px-3 py-2 rounded-xl enterprise-input" />
+        </div>
+      </div>
+
+      <button onclick="saveFullCmsSettings()" class="w-full py-3.5 rounded-xl champagne-foil text-[#070709] font-bold text-xs uppercase tracking-widest shadow-lg">Save & Apply All Website Changes</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // ENTERPRISE DATABASE ENGINE
+    // =========================================================
+    const DB_KEYS = {
+      USERS: 'zowbezow_ent_users_v4',
+      PRODUCTS: 'zowbezow_ent_products_v4',
+      DEPOSITS: 'zowbezow_ent_deposits_v4',
+      WITHDRAWS: 'zowbezow_ent_withdraws_v4',
+      UPDATES: 'zowbezow_ent_updates_v4',
+      SETTINGS: 'zowbezow_ent_settings_v4',
+      SESSION: 'zowbezow_ent_session_v4'
+    };
+
+    const defaultSettings = {
+      brandName: 'ZOWBEZOW',
+      tagline: 'Haute Parfumerie & Private VIP Vault',
+      paymentAccount: 'Telebirr: 0911000000 (ZOWBEZOW)',
+      announcement: 'Welcome to ZOWBEZOW Private Perfume Vault. Daily yields are settled every 24 hours via Telebirr.',
+      heroSubtitle: 'Private Fragrance Portfolio',
+      heroTitle: 'ZOWBEZOW Reserve',
+      heroDesc: 'Acquire curated luxury perfume tiers and collect automated daily commercial yields.',
+      welcomeBonus: 50,
+      minReserve: 100,
+      minWithdraw: 200,
+      channelUrl: 'https://t.me/perfume_supp',
+      supportUrl: 'https://t.me/Perfume_suppor',
+      adminPassword: 'admin1234'
+    };
+
+    function makeLuxuryBottleSVG(tier, subtitle) {
+      return `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="42%" r="62%">
+              <stop offset="0%" stop-color="#1E1C1A"/>
+              <stop offset="100%" stop-color="#070709"/>
+            </radialGradient>
+            <linearGradient id="champagne" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E6D7C3"/>
+              <stop offset="50%" stop-color="#C5A880"/>
+              <stop offset="100%" stop-color="#7D6442"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="320" fill="url(#bg)"/>
+          <rect x="136" y="44" width="48" height="34" rx="5" fill="url(#champagne)"/>
+          <rect x="144" y="78" width="32" height="16" fill="#8E734B"/>
+          <rect x="90" y="94" width="140" height="172" rx="18" fill="#0F1014" stroke="url(#champagne)" stroke-width="2.5"/>
+          <rect x="108" y="120" width="104" height="118" rx="8" fill="#08090C" stroke="#C5A880" stroke-width="1"/>
+          <text x="160" y="166" fill="#EAE6DF" font-family="Georgia, serif" font-size="19" font-weight="bold" letter-spacing="2" text-anchor="middle">${tier}</text>
+          <text x="160" y="190" fill="#C5A880" font-family="sans-serif" font-size="9" letter-spacing="3" text-anchor="middle">${subtitle}</text>
+          <text x="160" y="216" fill="#8C8D94" font-family="Georgia, serif" font-size="8" letter-spacing="2" text-anchor="middle">EXTRAIT DE PARFUM</text>
+        </svg>
+      `)}`;
+    }
+
+    const defaultProducts = [
+      { id: 'vip1', tier: 'VIP 1', name: 'Zowbezow Oud Privé', price: 300, dailyReward: 35, duration: 30, image: makeLuxuryBottleSVG('VIP 1', 'ZOWBEZOW') },
+      { id: 'vip2', tier: 'VIP 2', name: 'Zowbezow Ambre Noir', price: 700, dailyReward: 85, duration: 30, image: makeLuxuryBottleSVG('VIP 2', 'ZOWBEZOW') },
+      { id: 'vip3', tier: 'VIP 3', name: 'Zowbezow Saffron Reserve', price: 1000, dailyReward: 130, duration: 30, image: makeLuxuryBottleSVG('VIP 3', 'ZOWBEZOW') },
+      { id: 'vip4', tier: 'VIP 4', name: 'Zowbezow Imperial Sovereign', price: 2000, dailyReward: 280, duration: 30, image: makeLuxuryBottleSVG('VIP 4', 'ZOWBEZOW') }
+    ];
+
+    const defaultUpdates = [
+      { id: 'UPD-1', date: '2026-12-14', title: 'ZOWBEZOW Autumn/Winter Private Collection Live', body: 'All VIP 1 through VIP 4 fragrance allocations are open with automated 24-hour Telebirr yield settlements.' },
+      { id: 'UPD-2', date: '2026-12-13', title: 'Instant Telebirr Verification Active', body: 'Submit your Telebirr SMS receipt or screenshot for priority account crediting.' }
+    ];
+
+    function initDB() {
+      if (!localStorage.getItem(DB_KEYS.SETTINGS)) localStorage.setItem(DB_KEYS.SETTINGS, JSON.stringify(defaultSettings));
+      if (!localStorage.getItem(DB_KEYS.PRODUCTS)) localStorage.setItem(DB_KEYS.PRODUCTS, JSON.stringify(defaultProducts));
+      if (!localStorage.getItem(DB_KEYS.UPDATES)) localStorage.setItem(DB_KEYS.UPDATES, JSON.stringify(defaultUpdates));
+      if (!localStorage.getItem(DB_KEYS.USERS)) localStorage.setItem(DB_KEYS.USERS, JSON.stringify([]));
+      if (!localStorage.getItem(DB_KEYS.DEPOSITS)) localStorage.setItem(DB_KEYS.DEPOSITS, JSON.stringify([]));
+      if (!localStorage.getItem(DB_KEYS.WITHDRAWS)) localStorage.setItem(DB_KEYS.WITHDRAWS, JSON.stringify([]));
+    }
+
+    const getSettings = () => ({ ...defaultSettings, ...JSON.parse(localStorage.getItem(DB_KEYS.SETTINGS) || '{}') });
+    const getUsers = () => JSON.parse(localStorage.getItem(DB_KEYS.USERS) || '[]');
+    const saveUsers = (u) => localStorage.setItem(DB_KEYS.USERS, JSON.stringify(u));
+    const getProducts = () => JSON.parse(localStorage.getItem(DB_KEYS.PRODUCTS) || '[]');
+    const saveProducts = (p) => localStorage.setItem(DB_KEYS.PRODUCTS, JSON.stringify(p));
+    const getUpdates = () => JSON.parse(localStorage.getItem(DB_KEYS.UPDATES) || '[]');
+    const saveUpdates = (up) => localStorage.setItem(DB_KEYS.UPDATES, JSON.stringify(up));
+    const getDeposits = () => JSON.parse(localStorage.getItem(DB_KEYS.DEPOSITS) || '[]');
+    const saveDeposits = (d) => localStorage.setItem(DB_KEYS.DEPOSITS, JSON.stringify(d));
+    const getWithdraws = () => JSON.parse(localStorage.getItem(DB_KEYS.WITHDRAWS) || '[]');
+    const saveWithdraws = (w) => localStorage.setItem(DB_KEYS.WITHDRAWS, JSON.stringify(w));
+
+    // =========================================================
+    // 9-TAP SECRET ADMIN TRIGGER (Auth Logo OR Header Logo)
+    // =========================================================
+    let authTapCount = 0;
+    let authTapTimer = null;
+    document.getElementById('brandLogoTrigger').addEventListener('click', () => {
+      authTapCount++;
+      clearTimeout(authTapTimer);
+      authTapTimer = setTimeout(() => { authTapCount = 0; }, 3500);
+      if (authTapCount >= 9) {
+        document.getElementById('adminLoginBox').classList.remove('hidden-section');
+        authTapCount = 0;
+      }
+    });
+
+    let headerTapCount = 0;
+    let headerTapTimer = null;
+    document.getElementById('headerLogoTrigger').addEventListener('click', () => {
+      headerTapCount++;
+      clearTimeout(headerTapTimer);
+      headerTapTimer = setTimeout(() => { headerTapCount = 0; }, 3500);
+      if (headerTapCount >= 9) {
+        headerTapCount = 0;
+        const pass = prompt('Executive Console Passcode:');
+        if (pass === getSettings().adminPassword) {
+          openAdminConsole();
+        } else if (pass !== null) {
+          alert('Invalid Master Passcode.');
+        }
+      }
+    });
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden-section', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden-section', isLogin);
+      document.getElementById('tabLogin').className = isLogin
+        ? 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider champagne-foil text-[#070709]'
+        : 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#8C8D94]';
+      document.getElementById('tabRegister').className = !isLogin
+        ? 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider champagne-foil text-[#070709]'
+        : 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#8C8D94]';
+    }
+
+    // Strict Validation: username >= 6 lowercase letters only, password >= 6 digits only
+    // First-time registration ONLY triggers the 50 ETB bonus & Channel Join/Skip popup!
+    function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const password = document.getElementById('regPassword').value.trim();
+      const referCode = document.getElementById('regReferCode').value.trim();
+      const err = document.getElementById('regError');
+
+      if (!/^[a-z]{6,}$/.test(username)) {
+        err.textContent = 'Validation Error: Username must be at least 6 lowercase letters (a-z) only (no capitals or numbers).';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{6,}$/.test(password)) {
+        err.textContent = 'Validation Error: Security PIN must be at least 6 digits (0-9) only.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.username === username || u.phone === phone)) {
+        err.textContent = 'This username or Telebirr number is already registered.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const settings = getSettings();
+      const bonus = Number(settings.welcomeBonus) || 50;
+
+      const newUser = {
+        id: 'USR-' + Date.now(),
+        username,
+        phone,
+        password,
+        balance: bonus,
+        totalEarned: 0,
+        ownedVip: [],
+        ledger: [
+          { date: new Date().toLocaleDateString(), label: 'Welcome Credit Bonus', amount: `+${bonus} ETB` }
+        ],
+        referredBy: referCode || null,
+        lastClaimDate: null,
+        createdAt: new Date().toLocaleDateString()
+      };
+
+      users.push(newUser);
+      saveUsers(users);
+      localStorage.setItem(DB_KEYS.SESSION, newUser.id);
+      err.classList.add('hidden');
+
+      // Show Channel Join / Skip Modal ONLY on first-time registration
+      loadCustomerApp(true);
+    }
+
+    // Repeat Logins go straight into the Vault WITHOUT showing the welcome/channel popup again
+    function handleLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const err = document.getElementById('loginError');
+
+      const users = getUsers();
+      const user = users.find(u => (u.username === identifier || u.phone === identifier) && u.password === password);
+      if (!user) {
+        err.textContent = 'Invalid username/phone or Security PIN.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      localStorage.setItem(DB_KEYS.SESSION, user.id);
+      loadCustomerApp(false);
+    }
+
+    function closeChannelModal() {
+      document.getElementById('channelJoinModal').classList.add('hidden-section');
+    }
+
+    function handleAdminLogin() {
+      const pass = document.getElementById('adminPassInput').value.trim();
+      const settings = getSettings();
+      const err = document.getElementById('adminLoginError');
+      if (pass === settings.adminPassword) {
+        err.classList.add('hidden');
+        openAdminConsole();
+      } else {
+        err.textContent = 'Invalid Master Passcode.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function openAdminConsole() {
+      document.getElementById('authScreen').classList.add('hidden-section');
+      document.getElementById('mainApp').classList.add('hidden-section');
+      document.getElementById('adminDashboard').classList.remove('hidden-section');
+      renderAdminDashboard();
+    }
+
+    function exitAdmin() {
+      document.getElementById('adminDashboard').classList.add('hidden-section');
+      if (getCurrentUser()) {
+        loadCustomerApp(false);
+      } else {
+        document.getElementById('authScreen').classList.remove('hidden-section');
+      }
+    }
+
+    function getCurrentUser() {
+      const uid = localStorage.getItem(DB_KEYS.SESSION);
+      if (!uid) return null;
+      return getUsers().find(u => u.id === uid) || null;
+    }
+
+    function updateCurrentUser(updated) {
+      const users = getUsers().map(u => u.id === updated.id ? updated : u);
+      saveUsers(users);
+    }
+
+    function applyFullCMS() {
+      const s = getSettings();
+      document.title = `${s.brandName} | ${s.tagline}`;
+      document.getElementById('authBrandName').textContent = s.brandName;
+      document.getElementById('authTagline').textContent = s.tagline;
+      document.getElementById('regBonusLabel').textContent = s.welcomeBonus;
+      document.getElementById('modalBonusVal').textContent = s.welcomeBonus;
+
+      document.getElementById('headerBrandName').textContent = s.brandName;
+      document.getElementById('headerLogoInitial').textContent = (s.brandName[0] || 'Z').toUpperCase();
+      document.getElementById('liveAnnouncementText').textContent = s.announcement;
+
+      document.getElementById('homeHeroSubtitle').textContent = s.heroSubtitle;
+      document.getElementById('homeHeroTitle').textContent = s.heroTitle;
+      document.getElementById('homeHeroDesc').textContent = s.heroDesc;
+      document.getElementById('popupBrandName').textContent = s.brandName;
+      document.getElementById('displayPaymentAccount').textContent = s.paymentAccount;
+
+      document.getElementById('withdrawPolicyNote').innerHTML =
+        `Policy: Minimum withdrawal is <b>${s.minWithdraw} ETB</b>. A minimum reserve of <b>${s.minReserve} ETB</b> must remain in your wallet (full balance withdrawal is restricted).`;
+
+      document.getElementById('homeChannelLink').href = s.channelUrl;
+      document.getElementById('profChannelLink').href = s.channelUrl;
+      document.getElementById('modalChannelBtn').href = s.channelUrl;
+      document.getElementById('profSupportLink').href = s.supportUrl;
+      document.getElementById('floatingSupportLink').href = s.supportUrl;
+    }
+
+    function loadCustomerApp(isFirstRegistration = false) {
+      const user = getCurrentUser();
+      if (!user) return;
+      applyFullCMS();
+
+      document.getElementById('authScreen').classList.add('hidden-section');
+      document.getElementById('adminDashboard').classList.add('hidden-section');
+      document.getElementById('mainApp').classList.remove('hidden-section');
+
+      if (isFirstRegistration) {
+        document.getElementById('channelJoinModal').classList.remove('hidden-section');
+      }
+
+      const dailyTotal = user.ownedVip.reduce((sum, item) => sum + Number(item.dailyReward), 0);
+      document.getElementById('headerUsername').textContent = user.username;
+      document.getElementById('homeBalance').textContent = user.balance;
+      document.getElementById('homeDailyReward').textContent = dailyTotal;
+      document.getElementById('homeTotalEarned').textContent = user.totalEarned || 0;
+      document.getElementById('marketBalance').textContent = user.balance;
+      document.getElementById('withdrawBalance').textContent = user.balance;
+      document.getElementById('profUsername').textContent = user.username;
+      document.getElementById('profPhone').textContent = user.phone;
+      document.getElementById('profAvatar').textContent = user.username[0].toUpperCase();
+      document.getElementById('profBalance').textContent = user.balance;
+      document.getElementById('profActiveCount').textContent = user.ownedVip.length;
+      document.getElementById('userReferCode').textContent = user.username.toUpperCase() + '-VIP';
+
+      renderUpdatesFeed();
+      renderProducts();
+      renderUserWithdraws();
+      renderUserLedger(user);
+    }
+
+    function renderUpdatesFeed() {
+      const updates = getUpdates();
+      const container = document.getElementById('customerUpdatesFeed');
+      if (updates.length === 0) {
+        container.innerHTML = '<p class="text-xs text-[#8C8D94]">No recent product updates.</p>';
+        return;
+      }
+      container.innerHTML = updates.map(u => `
+        <div class="bg-[#08090C] p-3 rounded-xl border border-[#C5A880]/15">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-[#EAE6DF]">${u.title}</span>
+            <span class="text-[10px] text-[#C5A880]">${u.date}</span>
+          </div>
+          <p class="text-[11px] text-[#8C8D94] mt-1 leading-relaxed">${u.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderProducts() {
+      const products = getProducts();
+      const homeList = document.getElementById('homeFeaturedList');
+      const marketList = document.getElementById('marketProductsList');
+
+      homeList.innerHTML = products.slice(0, 2).map(p => `
+        <div class="enterprise-panel rounded-2xl p-3 flex flex-col">
+          <img src="${p.image}" class="w-full h-28 object-cover rounded-xl mb-2.5 border border-[#C5A880]/15" />
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#C5A880]">${p.tier}</span>
+          <h4 class="text-xs font-bold text-[#EAE6DF] truncate mt-0.5">${p.name}</h4>
+          <p class="text-xs champagne-text font-bold mt-1">${p.price} ETB</p>
+          <p class="text-[10px] text-emerald-400">+${p.dailyReward} ETB / 24h</p>
+        </div>
+      `).join('');
+
+      marketList.innerHTML = products.map(p => `
+        <div class="enterprise-panel rounded-2xl p-4 flex gap-3.5 items-center">
+          <img src="${p.image}" class="w-24 h-24 rounded-xl object-cover border border-[#C5A880]/25 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#C5A880]/15 text-[#C5A880]">${p.tier}</span>
+              <span class="text-[11px] text-[#8C8D94]">${p.duration} Days Cycle</span>
+            </div>
+            <h4 class="text-sm font-bold text-[#EAE6DF] mt-1 truncate">${p.name}</h4>
+            <p class="text-xs text-emerald-400 mt-0.5">Daily Yield: <b>+${p.dailyReward} ETB / day</b></p>
+            <div class="mt-2.5 flex items-center justify-between">
+              <span class="text-sm font-extrabold champagne-text">${p.price} ETB</span>
+              <button onclick="buyPerfume('${p.id}')" class="px-4 py-1.5 rounded-lg champagne-foil text-[#070709] font-bold text-xs uppercase tracking-wider">Acquire</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buyPerfume(productId) {
+      const user = getCurrentUser();
+      const product = getProducts().find(p => p.id === productId);
+      if (!user || !product) return;
+
+      if (user.balance < product.price) {
+        alert('Insufficient wallet balance. Please deposit via Telebirr first.');
+        openDepositModal();
+        return;
+      }
+
+      user.balance -= Number(product.price);
+      user.ownedVip.push({
+        productId: product.id,
+        tier: product.tier,
+        name: product.name,
+        dailyReward: Number(product.dailyReward),
+        boughtAt: new Date().toLocaleDateString()
+      });
+      user.ledger = user.ledger || [];
+      user.ledger.unshift({ date: new Date().toLocaleDateString(), label: `Acquired ${product.tier} (${product.name})`, amount: `-${product.price} ETB` });
+      updateCurrentUser(user);
+      alert(`Successfully acquired ${product.tier} (${product.name}).`);
+      loadCustomerApp(false);
+    }
+
+    function claimDailyReward() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const dailyTotal = user.ownedVip.reduce((sum, item) => sum + Number(item.dailyReward), 0);
+      if (dailyTotal <= 0) {
+        alert('No active VIP perfume holdings found. Acquire a fragrance tier from the Catalog first.');
+        switchTab('market');
+        return;
+      }
+      const today = new Date().toDateString();
+      if (user.lastClaimDate === today) {
+        alert('Today's 24-hour yield has already been settled to your wallet.');
+        return;
+      }
+      user.balance += dailyTotal;
+      user.totalEarned = (user.totalEarned || 0) + dailyTotal;
+      user.lastClaimDate = today;
+      user.ledger = user.ledger || [];
+      user.ledger.unshift({ date: new Date().toLocaleDateString(), label: '24h VIP Yield Settlement', amount: `+${dailyTotal} ETB` });
+      updateCurrentUser(user);
+      alert(`Settled +${dailyTotal} ETB daily profit to your wallet.`);
+      loadCustomerApp(false);
+    }
+
+    // Telebirr Deposit Logic
+    let selectedDepAmt = 300;
+    function openDepositModal() {
+      document.getElementById('depositModal').classList.remove('hidden-section');
+      selectDepositAmount(300);
+    }
+    function closeDepositModal() {
+      document.getElementById('depositModal').classList.add('hidden-section');
+    }
+    function selectDepositAmount(amt) {
+      selectedDepAmt = amt;
+      document.getElementById('customDepositAmount').value = amt;
+      document.querySelectorAll('.dep-amt-btn').forEach(btn => {
+        const active = Number(btn.dataset.amt) === amt;
+        btn.className = active
+          ? 'dep-amt-btn py-2.5 rounded-xl champagne-foil text-[#070709] text-xs font-bold'
+          : 'dep-amt-btn py-2.5 rounded-xl border border-[#C5A880]/30 text-xs font-bold text-[#EAE6DF]';
+      });
+    }
+
+    function submitDeposit() {
+      const user = getCurrentUser();
+      const amount = Number(document.getElementById('customDepositAmount').value || selectedDepAmt);
+      const smsText = document.getElementById('depositSmsText').value.trim();
+      const fileInput = document.getElementById('depositScreenshotInput');
+
+      if (!amount || amount < 100) {
+        alert('Please enter a valid Telebirr deposit amount.');
+        return;
+      }
+      if (!smsText && (!fileInput.files || fileInput.files.length === 0)) {
+        alert('Please paste your Telebirr SMS confirmation or upload a screenshot.');
+        return;
+      }
+
+      const saveRecord = (screenshotData) => {
+        const deposits = getDeposits();
+        deposits.unshift({
+          id: 'DEP-' + Date.now(),
+          userId: user.id,
+          username: user.username,
+          phone: user.phone,
+          method: 'Telebirr',
+          amount,
+          smsText,
+          screenshot: screenshotData,
+          status: 'Pending',
+          date: new Date().toLocaleString()
+        });
+        saveDeposits(deposits);
+        document.getElementById('depositSmsText').value = '';
+        fileInput.value = '';
+        closeDepositModal();
+        alert('Telebirr deposit proof submitted for verification. Your balance will update upon approval.');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => saveRecord(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveRecord(null);
+      }
+    }
+
+    // Telebirr-Only Withdrawal with Minimum Reserve Enforcement
+    function handleWithdraw(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const settings = getSettings();
+      const minRes = Number(settings.minReserve) || 100;
+      const minWd = Number(settings.minWithdraw) || 200;
+
+      const account = document.getElementById('wdAccount').value.trim();
+      const fullName = document.getElementById('wdFullName').value.trim();
+      const amount = Number(document.getElementById('wdAmount').value);
+
+      if (user.balance <= minRes) {
+        alert(`Withdrawal Restricted: You cannot withdraw when your balance is ${minRes} ETB or less. A minimum reserve of ${minRes} ETB must remain in your wallet.`);
+        return;
+      }
+      if (amount < minWd) {
+        alert(`Minimum Telebirr withdrawal amount is ${minWd} ETB.`);
+        return;
+      }
+      if ((user.balance - amount) < minRes) {
+        const maxAllowed = Math.max(0, user.balance - minRes);
+        alert(`Withdrawal Restricted: You cannot withdraw your entire balance. At least ${minRes} ETB must remain in your wallet. Maximum withdrawable right now: ${maxAllowed} ETB.`);
+        return;
+      }
+
+      user.balance -= amount;
+      user.ledger = user.ledger || [];
+      user.ledger.unshift({ date: new Date().toLocaleDateString(), label: `Telebirr Payout (${account})`, amount: `-${amount} ETB` });
+      updateCurrentUser(user);
+
+      const withdraws = getWithdraws();
+      withdraws.unshift({
+        id: 'WD-' + Date.now(),
+        userId: user.id,
+        username: user.username,
+        method: 'Telebirr',
+        account,
+        fullName,
+        amount,
+        status: 'Pending',
+        date: new Date().toLocaleString()
+      });
+      saveWithdraws(withdraws);
+      e.target.reset();
+      alert('Telebirr payout request submitted successfully.');
+      loadCustomerApp(false);
+    }
+
+    function renderUserWithdraws() {
+      const user = getCurrentUser();
+      const list = getWithdraws().filter(w => w.userId === user.id);
+      const container = document.getElementById('userWithdrawHistory');
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-[#8C8D94]">No Telebirr payout records yet.</p>';
+        return;
+      }
+      container.innerHTML = list.map(w => `
+        <div class="bg-[#08090C] p-3 rounded-xl border border-[#C5A880]/15 flex justify-between items-center">
+          <div>
+            <p class="font-bold text-[#EAE6DF]">${w.amount} ETB • Telebirr (${w.account})</p>
+            <p class="text-[10px] text-[#8C8D94]">${w.date}</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase ${w.status === 'Paid' ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/30' : 'bg-amber-950/60 text-amber-300 border border-amber-500/30'}">${w.status}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderUserLedger(user) {
+      const list = user.ledger || [];
+      const container = document.getElementById('userLedgerList');
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-[#8C8D94]">No recent activity.</p>';
+        return;
+      }
+      container.innerHTML = list.slice(0, 10).map(item => `
+        <div class="flex justify-between items-center py-1 border-b border-[#C5A880]/10">
+          <div>
+            <span class="text-[#EAE6DF] font-medium block">${item.label}</span>
+            <span class="text-[9px] text-[#8C8D94]">${item.date}</span>
+          </div>
+          <span class="font-bold ${item.amount.startsWith('+') ? 'text-emerald-400' : 'text-[#C5A880]'}">${item.amount}</span>
+        </div>
+      `).join('');
+    }
+
+    function copyReferral() {
+      const code = document.getElementById('userReferCode').textContent;
+      navigator.clipboard?.writeText(code);
+      alert('Invitation code copied: ' + code);
+    }
+
+    function switchTab(tab) {
+      ['home', 'market', 'refer', 'withdraw', 'profile'].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById('sec' + cap).classList.toggle('hidden-section', t !== tab);
+        document.getElementById('nav' + cap).className = t === tab
+          ? 'flex flex-col items-center gap-1 text-[#C5A880] font-bold'
+          : 'flex flex-col items-center gap-1 text-[#8C8D94]';
+      });
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(DB_KEYS.SESSION);
+      document.getElementById('mainApp').classList.add('hidden-section');
+      document.getElementById('authScreen').classList.remove('hidden-section');
+    }
+
+    // =========================================================
+    // EXECUTIVE ADMIN CONSOLE FUNCTIONS
+    // =========================================================
+    function switchAdminTab(tab) {
+      ['users', 'deposits', 'withdraws', 'products', 'cms'].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById('admSec' + cap).classList.toggle('hidden-section', t !== tab);
+        const btn = document.getElementById('admTab' + cap);
+        btn.className = t === tab
+          ? 'py-2.5 rounded-xl champagne-foil text-[#070709] font-bold'
+          : 'py-2.5 rounded-xl enterprise-panel text-[#8C8D94] font-bold';
+      });
+    }
+
+    function renderAdminDashboard() {
+      const users = getUsers();
+      const deposits = getDeposits();
+      const withdraws = getWithdraws();
+      const products = getProducts();
+      const updates = getUpdates();
+      const s = getSettings();
+
+      // KPI Strip
+      document.getElementById('admStatUsers').textContent = users.length;
+      document.getElementById('admStatPendingDep').textContent = deposits.filter(d => d.status === 'Pending').length;
+      document.getElementById('admStatPendingWd').textContent = withdraws.filter(w => w.status === 'Pending').length;
+      const totalApproved = deposits.filter(d => d.status === 'Approved').reduce((sum, d) => sum + Number(d.amount), 0);
+      document.getElementById('admStatVolume').textContent = `${totalApproved} ETB`;
+
+      // Users
+      document.getElementById('totalUsersCount').textContent = users.length;
+      document.getElementById('adminUsersList').innerHTML = users.length === 0
+        ? '<p class="text-xs text-[#8C8D94]">No clients registered yet.</p>'
+        : users.map(u => `
+          <div class="bg-[#08090C] p-3.5 rounded-2xl border border-[#C5A880]/20 space-y-2">
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="text-sm font-bold text-[#EAE6DF]">${u.username} <span class="text-xs text-[#C5A880]">(${u.phone})</span></p>
+                <p class="text-[11px] text-[#8C8D94]">PIN: ${u.password} | Active VIPs: ${u.ownedVip.length}</p>
+              </div>
+              <span class="text-sm font-bold text-emerald-400">${u.balance} ETB</span>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="adminAdjustBalance('${u.id}', 100)" class="px-2.5 py-1 rounded-lg bg-emerald-900/70 text-emerald-200 text-[11px] font-bold">+100 ETB</button>
+              <button onclick="adminAdjustBalance('${u.id}', -100)" class="px-2.5 py-1 rounded-lg bg-amber-900/70 text-amber-200 text-[11px] font-bold">-100 ETB</button>
+              <button onclick="adminDeleteUser('${u.id}')" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 text-[11px] font-bold ml-auto">Remove</button>
+            </div>
+          </div>
+        `).join('');
+
+      // Deposits
+      document.getElementById('adminDepositsList').innerHTML = deposits.length === 0
+        ? '<p class="text-xs text-[#8C8D94]">No Telebirr deposit requests yet.</p>'
+        : deposits.map(d => `
+          <div class="bg-[#08090C] p-3.5 rounded-2xl border border-[#C5A880]/20 space-y-2">
+            <div class="flex justify-between">
+              <span class="text-xs font-bold text-[#EAE6DF]">${d.username} (${d.phone}) • Telebirr</span>
+              <span class="text-sm font-bold champagne-text">${d.amount} ETB</span>
+            </div>
+            ${d.smsText ? `<p class="text-[11px] bg-[#13151B] p-2.5 rounded-xl text-[#EAE6DF] border border-[#C5A880]/15">SMS: ${d.smsText}</p>` : ''}
+            ${d.screenshot ? `<img src="${d.screenshot}" class="w-full max-h-44 object-contain rounded-xl border border-[#C5A880]/20" />` : ''}
+            <div class="flex justify-between items-center pt-1">
+              <span class="text-[11px] text-[#8C8D94]">Status: <b>${d.status}</b></span>
+              ${d.status === 'Pending' ? `
+                <button onclick="approveDeposit('${d.id}')" class="px-3.5 py-1.5 rounded-lg champagne-foil text-[#070709] font-bold text-xs uppercase">Approve & Credit</button>
+              ` : '<span class="text-xs text-emerald-400 font-bold">✓ Approved</span>'}
+            </div>
+          </div>
+        `).join('');
+
+      // Withdrawals
+      document.getElementById('adminWithdrawsList').innerHTML = withdraws.length === 0
+        ? '<p class="text-xs text-[#8C8D94]">No Telebirr payout requests yet.</p>'
+        : withdraws.map(w => `
+          <div class="bg-[#08090C] p-3.5 rounded-2xl border border-[#C5A880]/20 space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-xs font-bold text-[#EAE6DF]">${w.username} — ${w.fullName}</span>
+              <span class="text-sm font-bold text-amber-300">${w.amount} ETB</span>
+            </div>
+            <p class="text-xs text-[#C5A880]">Telebirr Account: <b>${w.account}</b></p>
+            <div class="flex justify-between items-center pt-1">
+              <span class="text-[11px] text-[#8C8D94]">${w.date}</span>
+              ${w.status === 'Pending' ? `
+                <button onclick="approveWithdraw('${w.id}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-xs uppercase">Mark Telebirr Paid</button>
+              ` : '<span class="text-xs text-emerald-400 font-bold">✓ Paid</span>'}
+            </div>
+          </div>
+        `).join('');
+
+      // Product Updates List
+      document.getElementById('adminUpdatesList').innerHTML = updates.map(u => `
+        <div class="bg-[#08090C] p-3 rounded-xl border border-[#C5A880]/15 flex justify-between items-start gap-2">
+          <div>
+            <p class="text-xs font-bold text-[#EAE6DF]">${u.title} <span class="text-[10px] text-[#C5A880]">(${u.date})</span></p>
+            <p class="text-[11px] text-[#8C8D94]">${u.body}</p>
+          </div>
+          <button onclick="deleteProductUpdate('${u.id}')" class="text-xs text-rose-400 font-bold px-2">Delete</button>
+        </div>
+      `).join('');
+
+      // Products Editor
+      document.getElementById('adminProductsEditor').innerHTML = products.map((p, idx) => `
+        <div class="bg-[#08090C] p-3.5 rounded-2xl border border-[#C5A880]/20 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <img src="${p.image}" class="w-14 h-14 rounded-xl object-cover border border-[#C5A880]/25" />
+            <div class="flex-1 grid grid-cols-2 gap-2">
+              <input id="prodTier_${idx}" value="${p.tier}" class="px-2.5 py-1.5 rounded-lg enterprise-input text-xs font-bold text-[#C5A880]" />
+              <input id="prodName_${idx}" value="${p.name}" class="px-2.5 py-1.5 rounded-lg enterprise-input text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[10px] text-[#8C8D94]">Price (ETB)</label>
+              <input id="prodPrice_${idx}" type="number" value="${p.price}" class="w-full px-2.5 py-1 rounded-lg enterprise-input text-xs" />
+            </div>
+            <div>
+              <label class="text-[10px] text-[#8C8D94]">Daily Yield</label>
+              <input id="prodReward_${idx}" type="number" value="${p.dailyReward}" class="w-full px-2.5 py-1 rounded-lg enterprise-input text-xs" />
+            </div>
+            <div>
+              <label class="text-[10px] text-[#8C8D94]">Cycle (Days)</label>
+              <input id="prodDur_${idx}" type="number" value="${p.duration}" class="w-full px-2.5 py-1 rounded-lg enterprise-input text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[10px] text-[#8C8D94]">Replace Fragrance Image</label>
+            <input type="file" accept="image/*" onchange="updateProductImage(event, ${idx})" class="w-full text-[11px] text-[#8C8D94]" />
+          </div>
+          <div class="flex gap-2">
+            <button onclick="saveProductEdit(${idx})" class="flex-1 py-2 rounded-lg champagne-foil text-[#070709] font-bold text-xs uppercase">Save Tier</button>
+            <button onclick="deleteProduct(${idx})" class="px-3 py-2 rounded-lg bg-rose-950 text-rose-300 font-bold text-xs">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Populate Full Site CMS Fields
+      document.getElementById('cmsBrandName').value = s.brandName;
+      document.getElementById('cmsTagline').value = s.tagline;
+      document.getElementById('cmsPaymentAcc').value = s.paymentAccount;
+      document.getElementById('cmsAnnouncement').value = s.announcement;
+      document.getElementById('cmsHeroSub').value = s.heroSubtitle;
+      document.getElementById('cmsHeroTitle').value = s.heroTitle;
+      document.getElementById('cmsHeroDesc').value = s.heroDesc;
+      document.getElementById('cmsWelcomeBonus').value = s.welcomeBonus;
+      document.getElementById('cmsMinReserve').value = s.minReserve;
+      document.getElementById('cmsChannelUrl').value = s.channelUrl;
+      document.getElementById('cmsSupportUrl').value = s.supportUrl;
+      document.getElementById('cmsAdminPass').value = s.adminPassword;
+    }
+
+    function adminAdjustBalance(userId, delta) {
+      const users = getUsers().map(u => {
+        if (u.id === userId) u.balance = Math.max(0, Number(u.balance) + delta);
+        return u;
+      });
+      saveUsers(users);
+      renderAdminDashboard();
+    }
+
+    function adminDeleteUser(userId) {
+      if (!confirm('Delete this client account permanently?')) return;
+      saveUsers(getUsers().filter(u => u.id !== userId));
+      renderAdminDashboard();
+    }
+
+    function approveDeposit(depId) {
+      const deposits = getDeposits();
+      const dep = deposits.find(d => d.id === depId);
+      if (!dep || dep.status !== 'Pending') return;
+
+      dep.status = 'Approved';
+      saveDeposits(deposits);
+
+      const users = getUsers().map(u => {
+        if (u.id === dep.userId) {
+          u.balance = Number(u.balance) + Number(dep.amount);
+          u.ledger = u.ledger || [];
+          u.ledger.unshift({ date: new Date().toLocaleDateString(), label: 'Telebirr Deposit Approved', amount: `+${dep.amount} ETB` });
+        }
+        return u;
+      });
+      saveUsers(users);
+      alert(`Approved ${dep.amount} ETB Telebirr deposit for ${dep.username}.`);
+      renderAdminDashboard();
+    }
+
+    function approveWithdraw(wdId) {
+      const withdraws = getWithdraws().map(w => {
+        if (w.id === wdId) w.status = 'Paid';
+        return w;
+      });
+      saveWithdraws(withdraws);
+      renderAdminDashboard();
+    }
+
+    function addProductUpdate(e) {
+      e.preventDefault();
+      const title = document.getElementById('updTitle').value.trim();
+      const body = document.getElementById('updBody').value.trim();
+      const updates = getUpdates();
+      updates.unshift({
+        id: 'UPD-' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        title,
+        body
+      });
+      saveUpdates(updates);
+      e.target.reset();
+      alert('Product update published to customer Home screen.');
+      renderAdminDashboard();
+    }
+
+    function deleteProductUpdate(id) {
+      saveUpdates(getUpdates().filter(u => u.id !== id));
+      renderAdminDashboard();
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const tier = document.getElementById('newProdTier').value.trim();
+      const name = document.getElementById('newProdName').value.trim();
+      const price = Number(document.getElementById('newProdPrice').value);
+      const dailyReward = Number(document.getElementById('newProdReward').value);
+      const products = getProducts();
+      products.push({
+        id: 'vip-' + Date.now(),
+        tier,
+        name,
+        price,
+        dailyReward,
+        duration: 30,
+        image: makeLuxuryBottleSVG(tier, getSettings().brandName)
+      });
+      saveProducts(products);
+      e.target.reset();
+      alert(`${tier} added to catalog.`);
+      renderAdminDashboard();
+    }
+
+    function updateProductImage(event, idx) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const products = getProducts();
+        products[idx].image = e.target.result;
+        saveProducts(products);
+        renderAdminDashboard();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductEdit(idx) {
+      const products = getProducts();
+      products[idx].tier = document.getElementById(`prodTier_${idx}`).value.trim();
+      products[idx].name = document.getElementById(`prodName_${idx}`).value.trim();
+      products[idx].price = Number(document.getElementById(`prodPrice_${idx}`).value);
+      products[idx].dailyReward = Number(document.getElementById(`prodReward_${idx}`).value);
+      products[idx].duration = Number(document.getElementById(`prodDur_${idx}`).value) || 30;
+      saveProducts(products);
+      alert(`${products[idx].tier} updated successfully.`);
+      renderAdminDashboard();
+    }
+
+    function deleteProduct(idx) {
+      if (!confirm('Remove this VIP perfume tier from the catalog?')) return;
+      const products = getProducts();
+      products.splice(idx, 1);
+      saveProducts(products);
+      renderAdminDashboard();
+    }
+
+    function saveFullCmsSettings() {
+      const updated = {
+        brandName: document.getElementById('cmsBrandName').value.trim() || 'ZOWBEZOW',
+        tagline: document.getElementById('cmsTagline').value.trim(),
+        paymentAccount: document.getElementById('cmsPaymentAcc').value.trim(),
+        announcement: document.getElementById('cmsAnnouncement').value.trim(),
+        heroSubtitle: document.getElementById('cmsHeroSub').value.trim(),
+        heroTitle: document.getElementById('cmsHeroTitle').value.trim(),
+        heroDesc: document.getElementById('cmsHeroDesc').value.trim(),
+        welcomeBonus: Number(document.getElementById('cmsWelcomeBonus').value) || 50,
+        minReserve: Number(document.getElementById('cmsMinReserve').value) || 100,
+        minWithdraw: 200,
+        channelUrl: document.getElementById('cmsChannelUrl').value.trim(),
+        supportUrl: document.getElementById('cmsSupportUrl').value.trim(),
+        adminPassword: document.getElementById('cmsAdminPass').value.trim() || 'admin1234'
+      };
+      localStorage.setItem(DB_KEYS.SETTINGS, JSON.stringify(updated));
+      applyFullCMS();
+      alert('All customer interface texts, Telebirr details, and rules have been updated.');
+    }
+
+    // Boot
+    initDB();
+    applyFullCMS();
+    if (getCurrentUser()) {
+      loadCustomerApp(false);
+    }
+  </script>
+</body>
+</html>
